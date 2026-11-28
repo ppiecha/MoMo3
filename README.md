@@ -11,6 +11,21 @@ Track files are compiled dynamically in the background when they change, so play
 - A MIDI output device where you can send MIDI messages. You can use a virtual MIDI port like loopMIDI on Windows or IAC Driver on macOS.
 - Listener for the MIDI output device (e.g. FluidSynth, CakeWalk Sonar, GarageBand, Ableton Live, etc.)
 
+## MIDI signal flow
+
+```mermaid
+flowchart LR
+    Tracks["Scala track files"] -->|"Save changes / reload"| MoMo3["MoMo3 MIDI sequencer"]
+    MoMo3 -->|"MIDI events"| Port["Virtual MIDI port<br/>e.g. loopMIDI"]
+    Port -->|"MIDI input"| DAW["DAW<br/>e.g. Sonar"]
+    DAW --> Instrument["Software instrument"]
+    Instrument -->|"Audio"| Speakers["Audio output"]
+```
+
+Configure MoMo3's MIDI output and the DAW's MIDI input to use the same virtual port.
+The port carries MIDI, not audio; a software instrument in the DAW produces the sound.
+An external MIDI device or a standalone synthesizer can also receive MoMo3's output.
+
 ## Commands
 
 - Compile: `sbt compile`
@@ -76,6 +91,9 @@ A single `import app.dsl.{*, given}` provides the whole DSL:
 | `muted = true` | keeps the track defined but excludes it from playback |
 | `track.silenced` | keeps the track but zeroes its velocity |
 | `Section(a, b)` | tracks played in parallel |
+
+Use a different MIDI channel for each instrument. Switching instruments within the same channel is not supported.
+
 When tracks are concatenated, an omitted duration uses that track's timing values,
 an omitted note is a rest, and an omitted velocity uses the default velocity.
 A velocity sequence shorter than the track's timing uses its first value for
