@@ -4,7 +4,6 @@ import app.syntax.MusicFile
 // * alias for repeat
 // przy copy musi byc some(notes)
 //package as source in error log
-// cos nie tak z velocity pry zmienianiu velocity jak w bassVerse6
 
 val verseDuration = 8
 

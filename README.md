@@ -1,7 +1,7 @@
 # MoMo3
 
 MoMo3 is a MIDI sequencer where music is written in Scala DSL. \
-Track files are compiled dynamically in the background when they change, so playback can be updated without restarting the application.
+Track files are compiled dynamically in the background when they change, so playback can be updated in real time without restarting the application.
 
 ## Requirements
 
@@ -25,6 +25,16 @@ flowchart LR
 Configure MoMo3's MIDI output and the DAW's MIDI input to use the same virtual port.
 The port carries MIDI, not audio; a software instrument in the DAW produces the sound.
 An external MIDI device or a standalone synthesizer can also receive MoMo3's output.
+
+## Recording
+
+MoMo3 sends MIDI events but does not record or export audio. To record the performance,
+configure the DAW's MIDI input to use the same virtual port as MoMo3 and load a software
+instrument on a track. Arm that track for MIDI recording to capture editable note events.
+
+To record the instrument's sound instead, route the instrument's audio to an audio track
+and record that track. Start recording in the DAW, then start playback in MoMo3. The exact
+track-arming and audio-routing steps depend on the DAW.
 
 ## Commands
 
